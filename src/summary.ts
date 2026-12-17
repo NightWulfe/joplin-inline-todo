@@ -8,7 +8,7 @@ export async function update_summary(summary: Summary, settings: Settings, summa
 	const bodyFunc = summaries[settings.summary_type].func;
 
 	// Use the summary special comment to filter the todos for this summary note
-	const filtered_map = filterSummaryCategories(old_body, summary);
+	const filtered_map = filterSummaryCategories(old_body, summary, settings);
 
 	const summaryBody = await bodyFunc(filtered_map, settings);
 

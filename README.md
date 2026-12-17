@@ -120,11 +120,47 @@ This is particularly powerful when combined with hieuthi's [table sorting plugin
 ```
 
 ## Filtering
-Todos can be filtered such that the plugin will only display Todos from specific notebooks. This can be done by adding notebook names inside the special comment. Notebooks that have a space in their name must be quoted. For example, to limit a search to only "Work" and "Special Project" notebooks, replace the default special comment with.
+Todos can be filtered by the special comment `<!-- inline-todo-plugin ... -->` in a summary note. Only Todos matching the filter are displayed.
+
+### The simple form: filter by notebook
+The simplest filter limits the summary to specific notebooks. Add the notebook names inside the special comment. Notebooks that have a space in their name must be quoted. For example, to limit a search to only the "Work" and "Special Project" notebooks:
 
 ```
 <!-- inline-todo-plugin Work "Special Project" -->
 ```
+
+### The advanced form: filter keys
+For finer control, use the multi-line form with one `key: value` pair per line:
+
+```
+<!-- inline-todo-plugin
+	status: not-done
+	notebooks: Work, "Special Project"
+	note-tags: journal
+	tags: urgent
+	category: todo
+-->
+```
+
+| Key | Filters on | Example / notes |
+| --- | --- | --- |
+| `status` | completion state | `done`, `not-done`, or both (`done,not-done`). See the note about completed items below. |
+| `notebooks` | the Todo's parent notebook | Same notebook names as the simple form. |
+| `note-tags` | Joplin tags on the **note** containing the Todo | `note-tags: journal` shows Todos from notes tagged `journal`. |
+| `tags` | inline `+tag` markers on the **Todo** itself | `tags: urgent` shows Todos marked `+urgent`. |
+| `category` | the Todo's `@category` marker | `category: todo` shows only `@todo` items; `category: todo,task` shows both. The leading `@` is optional. |
+
+Filters are combined with **AND**: a Todo must satisfy every key you specify. Within a single key, multiple values are combined with **OR**: a Todo matches if it has any one of them.
+
+### A note on `status` and completed items
+Completed Todos are rendered in the summary's `# COMPLETED` section whenever the filtered result contains any. The **Include complete TODO items in TODO summary** setting no longer hides that section directly; instead it only sets the *default* `status` when your comment does not specify one:
+
+- Setting **off** (default): the default `status` is `not-done`, so only open Todos are shown.
+- Setting **on**: the default `status` is `done,not-done`, so both open and completed Todos are shown.
+
+Use `status:` in the comment to control this explicitly, regardless of the setting.
+
+> **Caveat:** when **Include complete TODO items in TODO summary** is **off**, the plugin only scans notes that contain open Todos. As a result `status: done` will only surface completed Todos that live in notes which *also* contain open Todos. If you want `status: done` to reliably show every completed Todo, turn the setting **on** and use `status: done` in the comment to limit the display to completed items.
 
 ## Custom Editor
 The plugin includes an optional custom editor that replaces the markdown summary note with an interactive GUI. This gives you a more visual way to work with your TODOs, with the ability to filter, sort, and manage tasks directly from the interface.

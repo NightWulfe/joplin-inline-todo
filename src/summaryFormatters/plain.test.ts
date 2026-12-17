@@ -126,7 +126,7 @@ describe('plain formatter', () => {
 			expect(result).toContain('Completed task');
 		});
 
-		test('hides completed section when show_complete_todo is false', async () => {
+		test('shows completed section even when show_complete_todo is false', async () => {
 			const todos = [
 				createTodo({ msg: 'Open task', completed: false }),
 				createTodo({ msg: 'Completed task', completed: true }),
@@ -136,8 +136,8 @@ describe('plain formatter', () => {
 			const settings = createSettings({ show_complete_todo: false });
 			const result = await plainBody(summaryMap, settings);
 
-			expect(result).not.toContain('# COMPLETED');
-			expect(result).not.toContain('Completed task');
+			expect(result).toContain('# COMPLETED');
+			expect(result).toContain('Completed task');
 		});
 
 		test('shows "All done!" when no todos', async () => {

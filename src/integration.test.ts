@@ -187,7 +187,7 @@ describe('Integration Tests', () => {
 			expect(calledBody).not.toContain('Personal task');
 		});
 
-		test('shows/hides completed TODOs based on settings', async () => {
+		test('renders completed TODOs regardless of show_complete_todo setting', async () => {
 			const notes = [
 				createNote({
 					id: 'note-1',
@@ -229,8 +229,8 @@ describe('Integration Tests', () => {
 			const bodyWithoutCompleted = await plainBody(summaryWithoutCompleted.map, settingsWithoutCompleted);
 
 			expect(bodyWithoutCompleted).toContain('Open task');
-			expect(bodyWithoutCompleted).not.toContain('# COMPLETED');
-			expect(bodyWithoutCompleted).not.toContain('Completed task');
+			expect(bodyWithoutCompleted).toContain('# COMPLETED');
+			expect(bodyWithoutCompleted).toContain('Completed task');
 		});
 
 		test('handles multiple scans maintaining consistency', async () => {

@@ -67,7 +67,7 @@ export async function plainBody(summary_map: SummaryMap, settings: Settings) {
 			}
 		}
 	}
-	if (completed.length > 0 && settings.show_complete_todo) {
+	if (completed.length > 0) {
 		summaryBody += `# COMPLETED\n`;
 
 		completed.sort((a, b) => { return Date.parse(a.date) - Date.parse(b.date); });

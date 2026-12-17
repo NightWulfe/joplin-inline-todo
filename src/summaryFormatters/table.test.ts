@@ -157,7 +157,7 @@ describe('table formatter', () => {
 			expect(result).toContain('Completed task');
 		});
 
-		test('hides completed tasks when show_complete_todo is false', async () => {
+		test('shows completed tasks even when show_complete_todo is false', async () => {
 			const todos = [
 				createTodo({ msg: 'Open task', completed: false }),
 				createTodo({ msg: 'Completed task', completed: true }),
@@ -168,7 +168,7 @@ describe('table formatter', () => {
 			const result = await tableBody(summaryMap, settings);
 
 			expect(result).toContain('Open task');
-			expect(result).not.toContain('Completed task');
+			expect(result).toContain('Completed task');
 		});
 
 		test('handles empty summary map', async () => {

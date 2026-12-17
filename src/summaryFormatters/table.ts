@@ -64,7 +64,7 @@ export async function tableBody(summary_map: SummaryMap, settings: Settings) {
 		}
 	}
 	
-	if (completed.length > 0 && settings.show_complete_todo) {
+	if (completed.length > 0) {
 		for (const todo of completed) {
 			summaryBody += formatTodo(todo, settings);
 		}
